@@ -1,0 +1,39 @@
+@model KsiazkaKucharska.Model.Przepis
+@{
+    ViewData["Title"] = "Dodaj przepis";
+}
+
+<h1>Dodaj przepis</h1>
+
+<form asp-action="Dodaj" method="post">
+    <div class="mb-3">
+        <label asp-for="Tytul" class="form-label"></label>
+        <input asp-for="Tytul" class="form-control" />
+    </div>
+    <div class="mb-3">
+ <label asp-for="Opis" class="form-label"></label>
+        <textarea asp-for="Opis" class="form-control" rows="3"></textarea>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Kategoria" class="form-label"></label>
+        <input asp-for="Kategoria" class="form-control" />
+    </div>
+    <div class="mb-3">
+   <label asp-for="PoziomTrudnosci" class="form-label"></label>
+  <select asp-for="PoziomTrudnosci" class="form-select" asp-items="Html.GetEnumSelectList<KsiazkaKucharska.Model.PoziomTrudnosci>()"></select>
+    </div>
+    <div class="mb-3">
+     <label asp-for="CzasPrzygotowaniaMin" class="form-label"></label>
+ <input asp-for="CzasPrzygotowaniaMin" type="number" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="LiczbaPorcji" class="form-label"></label>
+        <input asp-for="LiczbaPorcji" type="number" class="form-control" />
+    </div>
+    <div class="mb-3">
+  <label asp-for="Autor" class="form-label"></label>
+        <input asp-for="Autor" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-success">Zapisz</button>
+    <a asp-action="Index" class="btn btn-secondary">Anuluj</a>
+</form>
